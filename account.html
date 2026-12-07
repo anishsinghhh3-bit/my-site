@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Cluelessly</title>
+  <link rel="icon" type="image/png" href="assets/cluelessly-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="outpost.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="accounts.js" defer></script>
+</head>
+<body class="account-page">
+  <header class="site-header account-header">
+    <div class="wrap header-inner">
+      <a href="index.html#top" class="wordmark" id="account-wordmark" aria-label="Cluelessly home">
+        <img class="app-icon" src="assets/cluelessly-icon.png" alt="" width="28" height="28" data-product-icon>
+        <span id="account-brand-name">Cluelessly</span>
+      </a>
+      <a href="index.html#pricing" class="account-home" data-pricing-link>Back to pricing</a>
+    </div>
+  </header>
+
+  <main class="account-main wrap">
+    <div class="account-intro">
+      <p class="eyebrow">Your account</p>
+      <h1 class="display" id="account-title">Welcome <em>back.</em></h1>
+      <p class="lede" id="account-caption">Sign in to continue to your Cluelessly payment page.</p>
+    </div>
+
+    <section class="account-card" aria-labelledby="form-title">
+      <h2 class="account-card-title" id="form-title">Sign in</h2>
+      <form id="account-form" action="api/account/signin" method="post">
+        <div class="account-field">
+          <label for="account-email">Email address</label>
+          <input id="account-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        </div>
+        <div class="account-field">
+          <label for="account-password">Password</label>
+          <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+          <p class="account-hint" id="password-hint" hidden>Use at least 8 characters.</p>
+        </div>
+        <p class="account-error" id="account-error" role="alert" hidden></p>
+        <button class="btn-primary account-button" type="submit" disabled>Sign in</button>
+        <noscript><p class="account-hint">Enable JavaScript to use your account.</p></noscript>
+      </form>
+      <p class="account-switch">
+        <span id="switch-question">Need an account?</span>
+        <a href="account.html?mode=signup" id="switch-link">Create an account</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="account-footer">
+    <div class="wrap" id="account-product">Cluelessly for Windows</div>
+  </footer>
+</body>
+</html>

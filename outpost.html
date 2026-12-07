@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f10">
+  <meta name="description" content="Outpost is the flight recorder for software. Capture API traffic, replay requests, and simulate failures in a local desktop workbench.">
+  <title>Outpost — The flight recorder for software</title>
+  <link rel="icon" href="assets/outpost-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="outpost.css">
+</head>
+<body class="outpost-page">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#top" class="wordmark" aria-label="Outpost home">
+        <img class="app-icon" src="assets/outpost-icon.png" width="28" height="28" alt="">
+        Outpost
+      </a>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="#manifesto">Why</a>
+        <a href="#features">Product</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="index.html" class="product-link" data-product-transition>
+          <img class="app-icon" src="assets/cluelessly-icon.png" width="18" height="18" alt="">
+          Cluelessly
+        </a>
+        <a href="#download" class="nav-cta">Download</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav" hidden>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="outpost-title">
+      <div class="hero-arc" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">A local-first API workbench</p>
+          <h1 class="display reveal reveal-delay-1" id="outpost-title">The flight recorder<br>for <em>software.</em></h1>
+          <p class="lede reveal reveal-delay-2">Capture the API calls behind a bug, replay the requests, and see exactly what changed. Outpost keeps your recordings on your machine.</p>
+          <div class="hero-actions reveal reveal-delay-3">
+            <a href="downloads/Outpost.exe" class="btn-primary" download>
+              <img class="app-icon" src="assets/outpost-icon.png" width="24" height="24" alt="">
+              Download for Windows
+            </a>
+            <a href="#how" class="link-quiet">See how it works</a>
+          </div>
+          <p class="outpost-platform reveal reveal-delay-3">Portable app · Windows x64 · <a class="hero-price" href="#pricing">₹600 for 30 days</a></p>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="mockup-card" id="mockupCard" role="group" aria-label="Example of captured API traffic in Outpost">
+            <div class="mockup-header">
+              <p class="mockup-title"><span class="rec-dot" aria-hidden="true"></span>Local sandbox</p>
+              <span class="mockup-time">Example traffic</span>
+            </div>
+            <div class="outpost-traffic">
+              <div class="outpost-traffic-head"><span>Method</span><span>Request</span><span>Status</span></div>
+              <div class="outpost-traffic-line t-line"><span class="outpost-method">GET</span><code>/health</code><span class="outpost-ok">200</span></div>
+              <div class="outpost-traffic-line t-line"><span class="outpost-method">POST</span><code>/api/checkout</code><span class="outpost-error">503</span></div>
+              <div class="outpost-traffic-line t-line"><span class="outpost-method">GET</span><code>/echo</code><span class="outpost-ok">200</span></div>
+            </div>
+            <div class="ai-nudge">
+              <p class="nudge-label">Replay comparison</p>
+              <div class="outpost-compare"><span>Recorded <b class="outpost-error">503</b></span><span>Replayed <b class="outpost-ok">201</b></span></div>
+            </div>
+            <div class="mockup-footer">
+              <span>Stored locally</span>
+              <span class="pill">3 requests</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto section-pad" id="manifesto">
+      <div class="wrap manifesto-grid">
+        <div class="manifesto-aside">
+          <p class="eyebrow reveal">Why Outpost</p>
+          <h2 class="display reveal reveal-delay-1">Keep the request that <em>broke it.</em></h2>
+        </div>
+        <div class="manifesto-body">
+          <p class="reveal">A failed checkout can pass on the next try. Outpost saves the request and response from that first attempt so you can inspect the headers, body, and status while you debug.</p>
+          <p class="reveal reveal-delay-1">Start with the local sandbox, or route your own development traffic through the recorder. When you make a fix, replay the saved request and compare the response side by side.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-stack" id="features" aria-label="Outpost features">
+      <div class="wrap">
+        <div class="feature-row">
+          <div class="feature-copy reveal">
+            <h3>Capture the exchange.</h3>
+            <p class="body-sm">Record HTTP requests through a loopback proxy. Inspect headers and payloads in Traffic, with recordings saved to a local SQLite database.</p>
+          </div>
+          <div class="feature-visual reveal reveal-delay-1">
+            <div class="vignette">
+              <div class="vignette-head"><span>Traffic</span><span>Local sandbox example</span></div>
+              <div class="outpost-detail">
+                <span class="outpost-method">POST</span><code>/api/checkout</code>
+                <span>Content-Type</span><code>application/json</code>
+                <span>Response</span><code class="outpost-error">503 Service Unavailable</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reverse">
+          <div class="feature-copy reveal">
+            <h3>Replay and compare.</h3>
+            <p class="body-sm">Use a recorded call as a starting point, change what you need, and compare the replay response against the original.</p>
+          </div>
+          <div class="feature-visual reveal reveal-delay-1">
+            <div class="vignette">
+              <div class="vignette-head"><span>Replay workbench</span><span>Example comparison</span></div>
+              <div class="outpost-diff">
+                <div><span>Recorded response</span><code class="outpost-error">503</code></div>
+                <div><span>Replayed response</span><code class="outpost-ok">201</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-copy reveal">
+            <h3>Try the failure before it finds you.</h3>
+            <p class="body-sm">In your local sandbox, use Failure Lab to test how your app responds to errors or slow requests. Build a Scenario when you need to test a sequence of calls.</p>
+          </div>
+          <div class="feature-visual reveal reveal-delay-1">
+            <div class="vignette">
+              <div class="vignette-head"><span>Failure Lab</span><span>Example rule</span></div>
+              <div class="outpost-detail">
+                <span>Match</span><code>/api/checkout</code>
+                <span>Simulate</span><code class="outpost-error">HTTP 503</code>
+                <span>Scope</span><code>Local sandbox</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how section-pad" id="how">
+      <div class="wrap">
+        <div class="how-head">
+          <p class="eyebrow reveal">How it works</p>
+          <h2 class="display reveal reveal-delay-1">From a failed call<br>to a <em>verified fix.</em></h2>
+        </div>
+        <div class="how-steps">
+          <article class="step reveal">
+            <h3>Start the recorder.</h3>
+            <p>Use the built-in sandbox or send development traffic through Outpost’s local proxy.</p>
+          </article>
+          <article class="step reveal reveal-delay-1">
+            <h3>Find the request.</h3>
+            <p>Open Traffic to see what your app sent and what the server returned.</p>
+          </article>
+          <article class="step reveal reveal-delay-2">
+            <h3>Check the fix.</h3>
+            <p>Replay the request and compare the new response with the recording.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing section-pad" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap pricing-layout">
+        <h2 class="display reveal" id="pricing-title">Outpost <em>pricing.</em></h2>
+        <div class="plan reveal reveal-delay-1">
+          <p class="plan-price"><strong>₹600</strong> <span>for 30 days (timer starts on activation)</span></p>
+          <a href="account.html?mode=signin&amp;product=outpost" class="btn-primary">Continue to checkout</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="download">
+      <div class="wrap">
+        <h2 class="display reveal">Run Outpost <em>locally.</em></h2>
+        <p class="lede reveal reveal-delay-1">Download the portable Windows app and open <code>Outpost.exe</code> to start.</p>
+        <a href="downloads/Outpost.exe" class="btn-primary reveal reveal-delay-2" download>
+          <img class="app-icon" src="assets/outpost-icon.png" width="24" height="24" alt="">
+          Download for Windows
+        </a>
+        <p class="outpost-platform reveal reveal-delay-2">Version 1.0.0 · Windows x64 · 10.8 MB</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="wordmark" aria-label="Outpost home">
+            <img class="app-icon" src="assets/outpost-icon.png" width="28" height="28" alt="">
+            Outpost
+          </a>
+          <p>The flight recorder for software.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Outpost</h4>
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#download">Download</a>
+          </div>
+          <div class="footer-col">
+            <h4>Account</h4>
+            <a href="account.html?mode=signin&amp;product=outpost">Sign in</a>
+            <a href="account.html?mode=signup&amp;product=outpost">Sign up</a>
+          </div>
+          <div class="footer-col">
+            <h4>Other projects</h4>
+            <a href="index.html" class="product-link" data-product-transition>
+              <img class="app-icon" src="assets/cluelessly-icon.png" width="18" height="18" alt="">
+              Back to Cluelessly
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Outpost</p>
+      </div>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment · Cluelessly</title>
+  <link rel="icon" type="image/png" href="assets/cluelessly-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="outpost.css">
+  <link rel="stylesheet" href="account.css">
+  <script src="accounts.js" defer></script>
+</head>
+<body class="account-page">
+  <header class="site-header account-header">
+    <div class="wrap header-inner">
+      <a href="index.html#top" class="wordmark" id="account-wordmark" aria-label="Cluelessly home">
+        <img class="app-icon" src="assets/cluelessly-icon.png" alt="" width="28" height="28" data-product-icon>
+        <span id="account-brand-name">Cluelessly</span>
+      </a>
+      <button id="signout" class="account-home" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="account-main wrap">
+    <div class="account-intro">
+      <p class="eyebrow" id="checkout-brand">Cluelessly checkout</p>
+      <h1 class="display">Payment</h1>
+      <p class="account-error" id="account-error" role="alert" hidden></p>
+    </div>
+
+    <section class="account-card" aria-labelledby="payment-title">
+      <h2 class="account-card-title" id="payment-title">Order summary</h2>
+      <dl class="account-summary">
+        <div>
+          <dt>App</dt>
+          <dd class="account-summary-product">
+            <img class="app-icon" src="assets/cluelessly-icon.png" alt="" width="22" height="22" data-product-icon>
+            <span id="account-product">Cluelessly for Windows</span>
+          </dd>
+        </div>
+        <div>
+          <dt>Billing</dt>
+          <dd id="checkout-billing">One-time payment</dd>
+        </div>
+        <div class="account-total">
+          <dt>Total</dt>
+          <dd id="checkout-price">₹500</dd>
+        </div>
+        <div id="checkout-account" hidden>
+          <dt>Account</dt>
+          <dd id="checkout-email"></dd>
+        </div>
+      </dl>
+
+      <div id="license-box" class="license-box" hidden>
+        <p class="license-label" id="license-heading">Your Activation Code</p>
+        <div id="license-list" class="license-list"></div>
+        <p id="license-meta" class="account-hint"></p>
+      </div>
+
+      <button id="pay-button" class="btn-primary account-button" type="button" disabled aria-describedby="payment-status">Pay with Razorpay</button>
+      <p class="account-hint account-payment-status" id="payment-status">Checking payment status…</p>
+
+      <form id="claim-payment-form" class="claim-form" hidden>
+        <label for="claim-payment-id">Already paid via Razorpay Payment Link? Enter Payment ID:</label>
+        <div class="claim-row">
+          <input id="claim-payment-id" type="text" placeholder="pay_..." autocomplete="off" required>
+          <button id="claim-payment-submit" type="submit" class="license-copy-btn">Verify</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="account-footer">
+    <div class="wrap"><a class="account-home" href="index.html#pricing" data-pricing-link>Back to pricing</a></div>
+  </footer>
+</body>
+</html>

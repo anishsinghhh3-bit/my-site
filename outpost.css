@@ -1,0 +1,181 @@
+.outpost-page {
+  color-scheme: dark;
+  --ink: #f4ece4;
+  --ink-soft: #bcb0a8;
+  --ink-faint: #a3948d;
+  --paper: #100f10;
+  --paper-deep: #141213;
+  --surface: #191617;
+  --line: #3d3331;
+  --line-soft: #2d2526;
+  --accent: #ff9360;
+  --accent-deep: #ffad84;
+  --accent-wash: rgb(255 147 96 / 12%);
+  --glow: rgb(255 147 96 / 10%);
+  --outpost-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.outpost-page ::selection {
+  color: var(--paper);
+}
+
+.outpost-page .site-header {
+  background: rgb(16 15 16 / 84%);
+}
+
+.outpost-page .hero {
+  background:
+    radial-gradient(ellipse 60% 62% at 72% 42%, rgb(137 60 31 / 25%), transparent 66%),
+    radial-gradient(ellipse 55% 56% at 3% 3%, rgb(78 53 49 / 22%), transparent 73%),
+    linear-gradient(160deg, #151213 0%, #100f10 68%);
+}
+
+.outpost-page .hero-arc,
+.outpost-page .hero-arc::after {
+  border-color: var(--accent-wash);
+}
+
+.outpost-page .mockup-card {
+  width: min(100%, 440px);
+  background: rgb(27 22 23 / 90%);
+  border-color: #46332e;
+  box-shadow: 0 1px 1px rgb(255 174 138 / 9%) inset, 0 24px 65px -25px #000, 0 8px 18px -12px #000;
+}
+
+.outpost-platform {
+  margin-top: 0.7rem;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+
+.outpost-page .mockup-time,
+.outpost-page .mockup-title,
+.outpost-page .mockup-footer span {
+  font-size: 0.75rem;
+}
+
+.outpost-page .rec-dot {
+  background: var(--accent);
+}
+
+.outpost-traffic {
+  --traffic-columns: minmax(3.3rem, 0.65fr) minmax(0, 1.5fr) 3rem;
+  border-top: 1px solid var(--line-soft);
+  margin-bottom: 1rem;
+}
+
+.outpost-traffic-head,
+.outpost-traffic-line {
+  display: grid;
+  grid-template-columns: var(--traffic-columns);
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.35rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.outpost-traffic-head {
+  color: var(--ink-faint);
+  font-size: 0.73rem;
+}
+
+.outpost-traffic-line {
+  color: var(--ink-soft);
+  font-family: var(--outpost-mono);
+  font-size: 0.8rem;
+}
+
+.outpost-traffic-line:nth-of-type(2) {
+  animation-delay: 0.42s;
+}
+
+.outpost-traffic-line:nth-of-type(3) {
+  animation-delay: 0.54s;
+}
+
+.outpost-traffic-line:nth-of-type(4) {
+  animation-delay: 0.66s;
+}
+
+.outpost-traffic code,
+.outpost-detail code,
+.outpost-diff code {
+  overflow-wrap: anywhere;
+}
+
+.outpost-method,
+.outpost-error {
+  color: var(--accent-deep);
+}
+
+.outpost-ok {
+  color: #a9cba7;
+}
+
+.outpost-page .ai-nudge {
+  margin-bottom: 1rem;
+  animation-delay: 0.8s;
+}
+
+.outpost-page .ai-nudge .nudge-label {
+  font-size: 0.73rem;
+  color: var(--accent);
+}
+
+.outpost-compare,
+.outpost-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.outpost-compare b {
+  margin-left: 0.25rem;
+  font-family: var(--outpost-mono);
+}
+
+.outpost-detail {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.8fr) minmax(0, 1.5fr);
+  gap: 0.7rem 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.outpost-diff > div {
+  padding: 0.6rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+}
+
+.outpost-diff code {
+  display: block;
+  font-weight: 600;
+}
+
+.outpost-page .vignette-head span {
+  font-size: 0.71rem;
+}
+
+.outpost-page .final-cta {
+  background: radial-gradient(ellipse at 50% 100%, rgb(137 60 31 / 22%), transparent 62%), var(--paper);
+}
+
+@media (max-width: 900px) {
+  .outpost-page .hero-visual {
+    order: 0;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .outpost-page .hero .display {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+  }
+
+  .outpost-page .mockup-card {
+    padding: 1.1rem;
+  }
+}

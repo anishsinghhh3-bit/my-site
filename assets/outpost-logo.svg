@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" aria-label="Outpost Logo">
+  <!-- Roof with inner eaves cutout -->
+  <path fill-rule="evenodd" d="M51 1.5 L81 18.5 L81 24 L21 24 L21 18.5 Z M31.5 17.5 L70.5 17.5 L67.5 21.5 L34.5 21.5 Z"/>
+  <!-- Observation Deck Pillars & Base -->
+  <rect x="27.3" y="23.5" width="4.2" height="14"/>
+  <rect x="42.5" y="23.5" width="3.5" height="14"/>
+  <rect x="56.5" y="23.5" width="3.5" height="14"/>
+  <rect x="70.7" y="23.5" width="4.2" height="14"/>
+  <rect x="21.3" y="37" width="59.6" height="5.5"/>
+  <!-- Tower Frame (Top Beam + Angled Legs) -->
+  <path d="M31.3 47 L71.1 47 L83.1 86 L68.5 79 L60.2 52 L42.8 52 L34.5 79 L19.7 86 Z"/>
+  <!-- Diagonal Cross-Brace -->
+  <path d="M57.5 51 L62 55 L36.5 75.5 L33.5 70.5 Z"/>
+  <!-- Outpost Hill Base -->
+  <path d="M51 75.5 L98.6 99 L81.8 99 L51 84 L20.4 99 L1.4 99 Z"/>
+</svg>
