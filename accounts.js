@@ -78,6 +78,11 @@ if (form) {
     showError('Start the website to sign in or create an account.');
   } else {
     submit.disabled = false;
+    fetch(`api/account?product=${encodeURIComponent(product.id)}`)
+      .then((res) => {
+        if (res.ok) window.location.replace(checkoutUrl);
+      })
+      .catch(() => {});
   }
 
   form.addEventListener('submit', async (event) => {
@@ -93,7 +98,7 @@ if (form) {
       await postJson(`api/account/${mode}`, payload);
       window.location.replace(checkoutUrl);
     } catch (error) {
-      showError(error instanceof TypeError ? 'The local website is unavailable. Restart it and try again.' : error.message);
+      showError(error instanceof TypeError ? 'The website server is temporarily unavailable. Please try again.' : error.message);
       submit.disabled = false;
     }
   });
@@ -252,7 +257,7 @@ if (form) {
         payStatus.textContent = 'Add your Razorpay Payment Link or API keys in .env to enable checkout.';
       }
     } catch {
-      showError('The local website is unavailable. Restart it and try again.');
+      showError('The website server is temporarily unavailable. Please try again.');
     }
   }
 
@@ -312,7 +317,7 @@ if (form) {
       await postJson('api/account/signout', { product: product.id });
       window.location.replace(pricingUrl);
     } catch (error) {
-      showError(error instanceof TypeError ? 'The local website is unavailable. Restart it and try again.' : error.message);
+      showError(error instanceof TypeError ? 'The website server is temporarily unavailable. Please try again.' : error.message);
       signout.disabled = false;
     }
   });

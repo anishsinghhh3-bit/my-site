@@ -1,0 +1,11 @@
+{
+  "name": "cluelessly-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.12.2"
+  }
+}

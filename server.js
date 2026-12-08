@@ -8,6 +8,13 @@ const path = require('node:path');
 const { promisify } = require('node:util');
 const { createSupabaseStore } = require('./supabase-db');
 
+let metric = () => {};
+try {
+  ({ metric } = require('@vercel/functions'));
+} catch {
+  // Optional outside Vercel Functions
+}
+
 const root = realpathSync(__dirname);
 
 function loadEnvFile(filePath) {
@@ -54,8 +61,24 @@ const testHash = randomBytes(64);
 const sessionSeconds = 7 * 24 * 60 * 60;
 const defaultUrl = `http://127.0.0.1:${port}`;
 const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
-if (process.env.PUBLIC_HOST) {
-  allowedHosts.add(process.env.PUBLIC_HOST.toLowerCase());
+for (const rawHost of [
+  process.env.PUBLIC_HOST,
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL
+]) {
+  if (!rawHost) continue;
+  for (const part of String(rawHost).split(',')) {
+    const trimmed = part.trim().toLowerCase();
+    if (trimmed) allowedHosts.add(trimmed);
+  }
+}
+
+function isAllowedHost(host) {
+  if (!host) return false;
+  if (allowedHosts.has(host)) return true;
+  if (process.env.VERCEL === '1' && host.endsWith('.vercel.app')) return true;
+  return false;
 }
 
 const COOKIES = {
@@ -118,6 +141,10 @@ function checkRateLimit(key, maxHits = 20, windowMs = 10 * 60 * 1000) {
 }
 
 function clientIp(request) {
+  const forwarded = request.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
   return String(request.socket?.remoteAddress || '127.0.0.1');
 }
 
@@ -158,7 +185,7 @@ async function currentAccount(request, product) {
 
 function sessionCookie(response, product, token, lifetime) {
   const cname = COOKIES[product];
-  const secure = process.env.COOKIE_SECURE === 'true' ? '; Secure' : '';
+  const secure = process.env.COOKIE_SECURE === 'true' || process.env.VERCEL === '1' ? '; Secure' : '';
   response.setHeader(
     'Set-Cookie',
     `${cname}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${lifetime}${secure}`
@@ -177,6 +204,12 @@ async function startSession(request, response, product, email) {
 }
 
 async function readBody(request, maxBytes = 16384) {
+  if (typeof request.body === 'string') {
+    return Buffer.byteLength(request.body, 'utf8') > maxBytes ? null : request.body;
+  }
+  if (Buffer.isBuffer(request.body)) {
+    return request.body.length > maxBytes ? null : request.body.toString('utf8');
+  }
   const chunks = [];
   let size = 0;
   for await (const chunk of request) {
@@ -189,6 +222,9 @@ async function readBody(request, maxBytes = 16384) {
 
 async function readJsonBody(request, maxBytes = 8192) {
   if (request.headers['content-type']?.split(';')[0] !== 'application/json') return null;
+  if (request.body !== undefined && typeof request.body === 'object' && request.body !== null && !Buffer.isBuffer(request.body)) {
+    return request.body;
+  }
   const raw = await readBody(request, maxBytes);
   if (raw === null) return null;
   try {
@@ -245,6 +281,7 @@ async function authenticate(request, response, create) {
   }
 
   await startSession(request, response, product, email);
+  metric('account.auth', 1, { action: create ? 'signup' : 'signin', product, outcome: 'success' });
   return json(response, create ? 201 : 200, { email, product });
 }
 
@@ -371,9 +408,10 @@ async function handle(request, response) {
   ].join('; '));
 
   const host = request.headers.host?.toLowerCase();
-  if (!host || !allowedHosts.has(host)) return json(response, 403, { error: 'Use the local website address.' });
+  if (!isAllowedHost(host)) return json(response, 403, { error: 'Use a valid website address.' });
 
-  const originUrl = `${request.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'}://${host}`;
+  const forwardedProto = String(request.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  const originUrl = `${forwardedProto === 'https' || process.env.VERCEL === '1' ? 'https' : 'http'}://${host}`;
 
   let pathname;
   let product;
@@ -453,10 +491,12 @@ async function handle(request, response) {
 
       const cfg = PRODUCTS[p];
       if (cfg.staticLink) {
+        metric('checkout.payment_link', 1, { product: p, mode: 'static' });
         return json(response, 200, { url: cfg.staticLink, mode: 'static' });
       }
       if (razorpayAuthHeader()) {
         const dynamicUrl = await createDynamicRazorpayPaymentLink(cfg, account.email, originUrl);
+        metric('checkout.payment_link', 1, { product: p, mode: 'dynamic' });
         return json(response, 200, { url: dynamicUrl, mode: 'dynamic' });
       }
       return json(response, 503, {
@@ -629,39 +669,43 @@ async function handle(request, response) {
   return serveFile(request, response, pathname === '/' ? '/index.html' : pathname);
 }
 
-const server = createServer((request, response) => {
-  handle(request, response).catch((error) => {
-    console.error(error.message);
-    if (response.headersSent) response.destroy();
-    else {
-      const msg =
-        String(error.message || '').includes('product_accounts') || error.status === 404
-          ? 'Database tables are not set up yet. Run supabase/schema.sql in your Supabase SQL Editor.'
-          : 'Something went wrong. Try again in a moment.';
-      json(response, 500, { error: msg });
-    }
+if (require.main === module) {
+  const server = createServer((request, response) => {
+    handle(request, response).catch((error) => {
+      console.error(error.message);
+      if (response.headersSent) response.destroy();
+      else {
+        const msg =
+          String(error.message || '').includes('product_accounts') || error.status === 404
+            ? 'Database tables are not set up yet. Run supabase/schema.sql in your Supabase SQL Editor.'
+            : 'Something went wrong. Try again in a moment.';
+        json(response, 500, { error: msg });
+      }
+    });
   });
-});
 
-server.on('error', (error) => {
-  if (error.code === 'EADDRINUSE') console.error(`Port ${port} is busy. Restart with a different port, such as node server.js 4174 --open.`);
-  else console.error(error.message);
-  process.exitCode = 1;
-});
+  server.on('error', (error) => {
+    if (error.code === 'EADDRINUSE') console.error(`Port ${port} is busy. Restart with a different port, such as node server.js 4174 --open.`);
+    else console.error(error.message);
+    process.exitCode = 1;
+  });
 
-server.listen(port, '127.0.0.1', () => {
-  console.log(`Cluelessly website is running at ${defaultUrl}`);
-  if (!args.includes('--open')) return;
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`Cluelessly website is running at ${defaultUrl}`);
+    if (!args.includes('--open')) return;
 
-  let command = 'xdg-open';
-  let browserArgs = [defaultUrl];
-  if (process.platform === 'darwin') command = 'open';
-  if (process.platform === 'win32') {
-    command = 'powershell.exe';
-    browserArgs = ['-NoProfile', '-NonInteractive', '-Command', `Start-Process -FilePath '${defaultUrl}'`];
-  }
+    let command = 'xdg-open';
+    let browserArgs = [defaultUrl];
+    if (process.platform === 'darwin') command = 'open';
+    if (process.platform === 'win32') {
+      command = 'powershell.exe';
+      browserArgs = ['-NoProfile', '-NonInteractive', '-Command', `Start-Process -FilePath '${defaultUrl}'`];
+    }
 
-  const browser = spawn(command, browserArgs, { detached: true, stdio: 'ignore', windowsHide: true });
-  browser.on('error', () => console.log(`Open ${defaultUrl} in your browser.`));
-  browser.unref();
-});
+    const browser = spawn(command, browserArgs, { detached: true, stdio: 'ignore', windowsHide: true });
+    browser.on('error', () => console.log(`Open ${defaultUrl} in your browser.`));
+    browser.unref();
+  });
+}
+
+module.exports = { handle };
